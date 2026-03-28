@@ -1,0 +1,451 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#E8734A;--pl:#FFF3EE;--pm:#F5956E;
+  --a:#2E86AB;--al:#EEF7FB;
+  --dk:#2D2D2D;--gr:#777;--gl:#F8F8F6;
+  --wh:#fff;--bd:#E8E8E8;--gn:#4CAF82;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--dk);background:var(--wh);line-height:1.7}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--bd);background:var(--wh);position:sticky;top:0;z-index:200}
+.tab{flex:1;padding:12px;text-align:center;font-size:13px;font-weight:500;color:var(--gr);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.tab.active{color:var(--p);border-bottom-color:var(--p)}
+.pg{display:none}.pg.active{display:block}
+
+/* NAV */
+nav{background:var(--wh);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-size:16px;font-weight:700}.logo span{color:var(--p)}
+.nav-r{display:flex;gap:18px;align-items:center}
+.nav-r a{font-size:13px;color:var(--gr);text-decoration:none}
+.nav-r .active-nav{color:var(--p);font-weight:500}
+.nav-btn{background:var(--p);color:var(--wh)!important;font-size:12px;font-weight:500;padding:8px 16px;border-radius:20px;text-decoration:none}
+
+/* ===== 공통 컴포넌트 ===== */
+.tag{font-size:11px;letter-spacing:1.5px;color:var(--p);font-weight:500;margin-bottom:8px;display:block}
+.btn-p{background:var(--p);color:var(--wh);font-size:14px;font-weight:500;padding:13px 28px;border-radius:26px;text-decoration:none;display:inline-block;box-shadow:0 4px 14px rgba(232,115,74,0.32)}
+.btn-s{background:var(--a);color:var(--wh);font-size:14px;font-weight:500;padding:13px 28px;border-radius:26px;text-decoration:none;display:inline-block}
+.sec{padding:48px 24px}
+.bg{background:var(--gl)}
+
+/* 세미나 카드 공통 */
+.smr-card{border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,0.07);margin-bottom:20px}
+.smr-head{padding:24px}
+.smr-head.o{background:linear-gradient(135deg,#FFF3EE,#FFE4D4)}
+.smr-head.b{background:linear-gradient(135deg,#EEF7FB,#D8EEF8)}
+.smr-step-badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-bottom:10px}
+.smr-step-badge.o{background:rgba(232,115,74,0.15);color:var(--p)}
+.smr-step-badge.b{background:rgba(46,134,171,0.15);color:var(--a)}
+.smr-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.smr-price{font-size:30px;font-weight:700}
+.smr-price.o{color:var(--p)}.smr-price.b{color:var(--a)}
+.smr-price-note{font-size:12px;color:var(--gr)}
+.smr-title{font-size:17px;font-weight:700;color:var(--dk);margin-bottom:4px}
+.smr-sub{font-size:13px;color:var(--gr);line-height:1.6}
+.smr-body{background:var(--wh);padding:20px}
+.smr-section-ttl{font-size:12px;font-weight:500;color:var(--dk);margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+.smr-tl{display:flex;flex-direction:column;margin-bottom:18px}
+.smr-tl-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.smr-tl-item:last-child{border-bottom:none}
+.smr-time{font-size:11px;color:var(--gr);min-width:56px;padding-top:2px;flex-shrink:0;font-weight:500}
+.smr-tl-ttl{font-size:13px;font-weight:500;color:var(--dk);margin-bottom:3px}
+.smr-tl-desc{font-size:12px;color:var(--gr);line-height:1.5}
+.smr-benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.smr-benefit{background:var(--gl);border-radius:10px;padding:12px;text-align:center}
+.smr-benefit .bi{font-size:20px;margin-bottom:6px}
+.smr-benefit .bl{font-size:11px;color:var(--dk);font-weight:500;line-height:1.4}
+.smr-cta{display:block;text-align:center;padding:13px;border-radius:24px;font-size:14px;font-weight:700;text-decoration:none}
+.smr-cta.o{background:var(--p);color:var(--wh);box-shadow:0 4px 12px rgba(232,115,74,0.3)}
+.smr-cta.b{background:var(--a);color:var(--wh);box-shadow:0 4px 12px rgba(46,134,171,0.3)}
+.smr-note{font-size:11px;color:var(--gr);text-align:center;margin-top:8px}
+
+/* 이용 흐름 공통 */
+.flow-list{display:flex;flex-direction:column}
+.flow-item{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd)}
+.flow-item:last-child{border-bottom:none}
+.flow-num{width:28px;height:28px;border-radius:50%;background:var(--p);color:var(--wh);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.flow-t{font-size:14px;font-weight:500;color:var(--dk);margin-bottom:3px}
+.flow-d{font-size:12px;color:var(--gr);line-height:1.5}
+
+/* FAQ 공통 */
+.faq-item{border-bottom:1px solid var(--bd);padding:14px 0}
+.faq-q{font-size:14px;font-weight:500;display:flex;gap:8px;margin-bottom:6px}
+.faq-q span{color:var(--p);font-weight:700;flex-shrink:0}
+.faq-a{font-size:13px;color:var(--gr);line-height:1.8;padding-left:22px}
+
+/* CTA 공통 */
+.cta{background:linear-gradient(135deg,var(--p),var(--pm));padding:56px 24px;text-align:center}
+.cta h2{font-size:22px;font-weight:700;color:var(--wh);margin-bottom:10px}
+.cta p{font-size:14px;color:rgba(255,255,255,0.82);margin-bottom:24px;line-height:1.8}
+.cta-btn{display:inline-block;background:var(--wh);color:var(--p);font-size:15px;font-weight:700;padding:14px 32px;border-radius:28px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.cta-note{font-size:12px;color:rgba(255,255,255,0.5);margin-top:12px}
+footer{background:#2D2D2D;padding:26px 24px;text-align:center}
+.f-logo{font-size:14px;font-weight:700;color:var(--wh);margin-bottom:5px}
+.f-logo span{color:var(--pm)}
+.f-copy{font-size:11px;color:rgba(255,255,255,0.3)}
+
+/* ===== 버전 A: 중앙정렬 ===== */
+.center .hero-smr{background:linear-gradient(135deg,#FFF8F5,#FFF0E8);padding:52px 24px;text-align:center}
+.center .hero-smr h1{font-size:26px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.center .hero-smr h1 em{color:var(--p);font-style:normal}
+.center .hero-smr p{font-size:14px;color:var(--gr);line-height:1.8;margin-bottom:24px}
+.center .hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.center .inner{max-width:600px;margin:0 auto}
+.center .tag{text-align:center}
+.center .ttl{font-size:22px;font-weight:700;line-height:1.4;margin-bottom:8px;text-align:center}
+.center .ttl-sub{font-size:13px;color:var(--gr);margin-bottom:24px;text-align:center}
+
+/* ===== 버전 B: 좌정렬 ===== */
+.left .hero-smr{background:linear-gradient(135deg,#FFF8F5,#FFF0E8);padding:48px 24px}
+.left .hero-smr .smr-hero-tag{display:inline-block;background:var(--pl);border:1px solid rgba(232,115,74,0.2);color:var(--p);font-size:11px;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.left .hero-smr h1{font-size:26px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.left .hero-smr h1 em{color:var(--p);font-style:normal}
+.left .hero-smr p{font-size:14px;color:var(--gr);line-height:1.8;margin-bottom:24px}
+.left .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.left .inner{max-width:640px}
+.left .tag{text-align:left}
+.left .ttl{font-size:22px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.left .ttl-sub{font-size:13px;color:var(--gr);margin-bottom:24px}
+</style>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPg('center-pg',this)">버전 A — 중앙정렬</div>
+  <div class="tab" onclick="showPg('left-pg',this)">버전 B — 좌정렬</div>
+</div>
+
+<!-- ======== 버전 A: 중앙정렬 ======== -->
+<div id="center-pg" class="pg active center">
+
+<nav>
+  <div class="logo">NANA<span>アカデミー</span></div>
+  <div class="nav-r">
+    <a href="#" class="active-nav">セミナー</a>
+    <a href="#">レッスン</a><a href="#">講師</a><a href="#">FAQ</a>
+    <a href="#" class="nav-btn">無料体験</a>
+  </div>
+</nav>
+
+<div class="hero-smr">
+  <div class="inner">
+    <span class="tag">SEMINAR</span>
+    <h1>出張前の不安を、<br><em>2時間で解消する</em>。</h1>
+    <p>アプリの設定から現地マナー、緊急時の対応まで。<br>知識ゼロからでも参加できる実践型セミナーです。</p>
+    <div class="hero-btns">
+      <a href="#s1-c" class="btn-p">¥1,000 入門セミナー</a>
+      <a href="#s2-c" class="btn-s">¥5,000 完全準備セミナー</a>
+    </div>
+  </div>
+</div>
+
+<!-- 세미나 카드 -->
+<div class="sec">
+<div class="inner">
+
+<div class="smr-card" id="s1-c">
+  <div class="smr-head o">
+    <div class="smr-step-badge o">STEP 1 · 入門セミナー</div>
+    <div class="smr-price-row">
+      <div class="smr-price o">¥1,000</div>
+      <div class="smr-price-note">/ 1回 · オンライン · 約1時間</div>
+    </div>
+    <div class="smr-title">まず「準備の基礎」を整える</div>
+    <div class="smr-sub">知識ゼロ・中国語ゼロでも参加できます</div>
+  </div>
+  <div class="smr-body">
+    <div class="smr-section-ttl">📋 タイムライン</div>
+    <div class="smr-tl">
+      <div class="smr-tl-item">
+        <div class="smr-time">0〜10分</div>
+        <div><div class="smr-tl-ttl">オープニング · 不安を共有</div><div class="smr-tl-desc">参加者の「今一番不安なこと」をヒアリング。あなたの状況を把握します。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">10〜35分</div>
+        <div><div class="smr-tl-ttl">生存アプリ3選を徹底解説</div><div class="smr-tl-desc">WeChat·DiDi·百度地図。これがないと現地で動けないアプリを一気に把握。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">35〜50分</div>
+        <div><div class="smr-tl-ttl">チェックリストPDF配布·解説</div><div class="smr-tl-desc">「これだけやれば70%準備完了」のリストをその場で配布・説明。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">50〜60分</div>
+        <div><div class="smr-tl-ttl">アプリを一緒にダウンロード</div><div class="smr-tl-desc">画面共有しながら一緒に設定。セミナー後すぐ使える状態に。</div></div>
+      </div>
+    </div>
+    <div class="smr-section-ttl">🎁 参加特典</div>
+    <div class="smr-benefits">
+      <div class="smr-benefit"><div class="bi">📄</div><div class="bl">チェックリストPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🔗</div><div class="bl">¥5,000セミナー優待リンク</div></div>
+      <div class="smr-benefit"><div class="bi">💬</div><div class="bl">LINE出張前Tips配信</div></div>
+      <div class="smr-benefit"><div class="bi">📱</div><div class="bl">アプリ設定サポート付き</div></div>
+    </div>
+    <a href="#" class="smr-cta o">¥1,000 セミナーに申し込む →</a>
+    <p class="smr-note">毎月2回開催 · Zoom · 定員10名</p>
+  </div>
+</div>
+
+<div class="smr-card" id="s2-c">
+  <div class="smr-head b">
+    <div class="smr-step-badge b">STEP 2 · 完全準備セミナー</div>
+    <div class="smr-price-row">
+      <div class="smr-price b">¥5,000</div>
+      <div class="smr-price-note">/ 1回 · オンライン · 2時間30分</div>
+    </div>
+    <div class="smr-title">「完全に準備できた」自信を持って出発する</div>
+    <div class="smr-sub">¥1,000セミナー参加者は優待価格¥4,000</div>
+  </div>
+  <div class="smr-body">
+    <div class="smr-section-ttl">📋 タイムライン</div>
+    <div class="smr-tl">
+      <div class="smr-tl-item">
+        <div class="smr-time">0〜20分</div>
+        <div><div class="smr-tl-ttl">ガイドブック·単語カード配布</div><div class="smr-tl-desc">現地で使える実践教材をPDFで配布。内容を確認しながら進みます。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">20〜80分</div>
+        <div><div class="smr-tl-ttl">生活·ビジネスシーン別解説</div><div class="smr-tl-desc">レストラン·ホテル·会議·接待·決済·緊急時。シーン別に対応法を解説。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">80〜120分</div>
+        <div><div class="smr-tl-ttl">ビジネスマナー·文化の違い</div><div class="smr-tl-desc">名刺交換·乾杯·座席マナー·プレゼント文化。知らないと失礼になること。</div></div>
+      </div>
+      <div class="smr-tl-item">
+        <div class="smr-time">120〜150分</div>
+        <div><div class="smr-tl-ttl">Q&Aセッション（30分）</div><div class="smr-tl-desc">出張先·業種·状況に合わせた個別アドバイス。どんな質問でもOK。</div></div>
+      </div>
+    </div>
+    <div class="smr-section-ttl">🎁 参加特典</div>
+    <div class="smr-benefits">
+      <div class="smr-benefit"><div class="bi">📚</div><div class="bl">ガイドブックPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🗂️</div><div class="bl">単語カードPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🎓</div><div class="bl">実際のレッスン1コマ実施</div></div>
+      <div class="smr-benefit"><div class="bi">⭐</div><div class="bl">コース優先予約権</div></div>
+    </div>
+    <a href="#" class="smr-cta b">¥5,000 セミナーに申し込む →</a>
+    <p class="smr-note">¥1,000参加者は優待¥4,000 · 定員5名</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- 이용 흐름 A (수정된 버전) -->
+<div class="sec bg">
+<div class="inner">
+  <span class="tag">FLOW</span>
+  <h2 class="ttl" style="margin-bottom:6px">セミナーからレッスンへの流れ</h2>
+  <p class="ttl-sub">¥5,000セミナー参加者は、実際のレッスン1コマが特典として付きます。</p>
+  <div class="flow-list">
+    <div class="flow-item">
+      <div class="flow-num">1</div>
+      <div><div class="flow-t">¥1,000セミナー参加</div><div class="flow-d">アプリ設定·チェックリストで出張の基礎を整える</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">2</div>
+      <div><div class="flow-t">¥5,000セミナーへ（任意）</div><div class="flow-d">より深く準備。参加者特典で実際のレッスン1コマ実施</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">3</div>
+      <div><div class="flow-t">実際のレッスン1コマ実施</div><div class="flow-d">ロールプレイ·テスト·単語帳まで、本番と同じ内容で体験</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">4</div>
+      <div><div class="flow-t">コース予約·開始</div><div class="flow-d">3·6ヶ月コースで「困らない」中国語を習得</div></div>
+    </div>
+  </div>
+  <div style="margin-top:18px;padding:14px;background:var(--al);border-radius:12px;border-left:4px solid var(--a)">
+    <div style="font-size:13px;color:var(--a);font-weight:500;margin-bottom:4px">💡 すぐにコースを検討されている方は</div>
+    <div style="font-size:12px;color:var(--gr);line-height:1.6">セミナーを経由せず、無料体験レッスン（30分）からお申し込みいただけます。レッスン内容を確認してからコースをご検討ください。</div>
+  </div>
+</div>
+</div>
+
+<!-- FAQ A -->
+<div class="sec">
+<div class="inner">
+  <span class="tag">FAQ</span>
+  <h2 class="ttl" style="margin-bottom:20px">セミナーについてよくある質問</h2>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>¥1,000と¥5,000の違いは何ですか？</div>
+    <div class="faq-a">¥1,000はアプリ設定·チェックリスト中心の入門編（1時間）。¥5,000はビジネスマナー·生活知識を網羅した完全準備編（2時間30分）で、Q&A·各種教材·実際のレッスン1コマが付きます。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>両方参加する必要がありますか？</div>
+    <div class="faq-a">必須ではありません。¥1,000参加者には¥5,000の優待価格があるため、順番に参加される方が多いです。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>レッスンのコースに進まなくても参加できますか？</div>
+    <div class="faq-a">もちろんです。セミナーだけでも出張準備として十分な価値があります。</div>
+  </div>
+</div>
+</div>
+
+<section class="cta">
+  <h2>まずは¥1,000から<br>試してみませんか？</h2>
+  <p>1時間で出張準備の基礎が整います。</p>
+  <a href="#" class="cta-btn">¥1,000セミナーに申し込む →</a>
+  <p class="cta-note">¥5,000完全準備セミナーはこちら →</p>
+</section>
+<footer><div class="f-logo">NANA<span>アカデミー</span></div><p class="f-copy">© 2026 NANAアカデミー All Rights Reserved.</p></footer>
+</div>
+
+<!-- ======== 버전 B: 좌정렬 ======== -->
+<div id="left-pg" class="pg left">
+
+<nav>
+  <div class="logo">NANA<span>アカデミー</span></div>
+  <div class="nav-r">
+    <a href="#" class="active-nav">セミナー</a>
+    <a href="#">レッスン</a><a href="#">講師</a><a href="#">FAQ</a>
+    <a href="#" class="nav-btn">無料体験</a>
+  </div>
+</nav>
+
+<div class="hero-smr">
+  <div class="inner">
+    <div class="smr-hero-tag">SEMINAR</div>
+    <h1>出張前の不安を、<br><em>2時間で解消する</em>。</h1>
+    <p>アプリの設定から現地マナー、緊急時の対応まで。<br>知識ゼロからでも参加できる実践型セミナーです。</p>
+    <div class="hero-btns">
+      <a href="#s1-l" class="btn-p">¥1,000 入門セミナー</a>
+      <a href="#s2-l" class="btn-s">¥5,000 完全準備セミナー</a>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+<div class="inner">
+
+<div class="smr-card" id="s1-l">
+  <div class="smr-head o">
+    <div class="smr-step-badge o">STEP 1 · 入門セミナー</div>
+    <div class="smr-price-row">
+      <div class="smr-price o">¥1,000</div>
+      <div class="smr-price-note">/ 1回 · オンライン · 約1時間</div>
+    </div>
+    <div class="smr-title">まず「準備の基礎」を整える</div>
+    <div class="smr-sub">知識ゼロ・中国語ゼロでも参加できます</div>
+  </div>
+  <div class="smr-body">
+    <div class="smr-section-ttl">📋 タイムライン</div>
+    <div class="smr-tl">
+      <div class="smr-tl-item"><div class="smr-time">0〜10分</div><div><div class="smr-tl-ttl">オープニング · 不安を共有</div><div class="smr-tl-desc">参加者の「今一番不安なこと」をヒアリング。あなたの状況を把握します。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">10〜35分</div><div><div class="smr-tl-ttl">生存アプリ3選を徹底解説</div><div class="smr-tl-desc">WeChat·DiDi·百度地図。これがないと現地で動けないアプリを一気に把握。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">35〜50分</div><div><div class="smr-tl-ttl">チェックリストPDF配布·解説</div><div class="smr-tl-desc">「これだけやれば70%準備完了」のリストをその場で配布・説明。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">50〜60分</div><div><div class="smr-tl-ttl">アプリを一緒にダウンロード</div><div class="smr-tl-desc">画面共有しながら一緒に設定。セミナー後すぐ使える状態に。</div></div></div>
+    </div>
+    <div class="smr-section-ttl">🎁 参加特典</div>
+    <div class="smr-benefits">
+      <div class="smr-benefit"><div class="bi">📄</div><div class="bl">チェックリストPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🔗</div><div class="bl">¥5,000セミナー優待リンク</div></div>
+      <div class="smr-benefit"><div class="bi">💬</div><div class="bl">LINE出張前Tips配信</div></div>
+      <div class="smr-benefit"><div class="bi">📱</div><div class="bl">アプリ設定サポート付き</div></div>
+    </div>
+    <a href="#" class="smr-cta o">¥1,000 セミナーに申し込む →</a>
+    <p class="smr-note">毎月2回開催 · Zoom · 定員10名</p>
+  </div>
+</div>
+
+<div class="smr-card" id="s2-l">
+  <div class="smr-head b">
+    <div class="smr-step-badge b">STEP 2 · 完全準備セミナー</div>
+    <div class="smr-price-row">
+      <div class="smr-price b">¥5,000</div>
+      <div class="smr-price-note">/ 1回 · オンライン · 2時間30分</div>
+    </div>
+    <div class="smr-title">「完全に準備できた」自信を持って出発する</div>
+    <div class="smr-sub">¥1,000セミナー参加者は優待価格¥4,000</div>
+  </div>
+  <div class="smr-body">
+    <div class="smr-section-ttl">📋 タイムライン</div>
+    <div class="smr-tl">
+      <div class="smr-tl-item"><div class="smr-time">0〜20分</div><div><div class="smr-tl-ttl">ガイドブック·単語カード配布</div><div class="smr-tl-desc">現地で使える実践教材をPDFで配布。内容を確認しながら進みます。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">20〜80分</div><div><div class="smr-tl-ttl">生活·ビジネスシーン別解説</div><div class="smr-tl-desc">レストラン·ホテル·会議·接待·決済·緊急時。シーン別に対応法を解説。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">80〜120分</div><div><div class="smr-tl-ttl">ビジネスマナー·文化の違い</div><div class="smr-tl-desc">名刺交換·乾杯·座席マナー·プレゼント文化。知らないと失礼になること。</div></div></div>
+      <div class="smr-tl-item"><div class="smr-time">120〜150分</div><div><div class="smr-tl-ttl">Q&Aセッション（30分）</div><div class="smr-tl-desc">出張先·業種·状況に合わせた個別アドバイス。どんな質問でもOK。</div></div></div>
+    </div>
+    <div class="smr-section-ttl">🎁 参加特典</div>
+    <div class="smr-benefits">
+      <div class="smr-benefit"><div class="bi">📚</div><div class="bl">ガイドブックPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🗂️</div><div class="bl">単語カードPDF</div></div>
+      <div class="smr-benefit"><div class="bi">🎓</div><div class="bl">実際のレッスン1コマ実施</div></div>
+      <div class="smr-benefit"><div class="bi">⭐</div><div class="bl">コース優先予約権</div></div>
+    </div>
+    <a href="#" class="smr-cta b">¥5,000 セミナーに申し込む →</a>
+    <p class="smr-note">¥1,000参加者は優待¥4,000 · 定員5名</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- 이용 흐름 B -->
+<div class="sec bg">
+<div class="inner">
+  <span class="tag">FLOW</span>
+  <h2 class="ttl" style="margin-bottom:6px">セミナーからレッスンへの流れ</h2>
+  <p class="ttl-sub" style="text-align:left">¥5,000セミナー参加者は、実際のレッスン1コマが特典として付きます。</p>
+  <div class="flow-list">
+    <div class="flow-item">
+      <div class="flow-num">1</div>
+      <div><div class="flow-t">¥1,000セミナー参加</div><div class="flow-d">アプリ設定·チェックリストで出張の基礎を整える</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">2</div>
+      <div><div class="flow-t">¥5,000セミナーへ（任意）</div><div class="flow-d">より深く準備。参加者特典で実際のレッスン1コマ実施</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">3</div>
+      <div><div class="flow-t">実際のレッスン1コマ実施</div><div class="flow-d">ロールプレイ·テスト·単語帳まで、本番と同じ内容で体験</div></div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">4</div>
+      <div><div class="flow-t">コース予約·開始</div><div class="flow-d">3·6ヶ月コースで「困らない」中国語を習得</div></div>
+    </div>
+  </div>
+  <div style="margin-top:18px;padding:14px;background:var(--al);border-radius:12px;border-left:4px solid var(--a)">
+    <div style="font-size:13px;color:var(--a);font-weight:500;margin-bottom:4px">💡 すぐにコースを検討されている方は</div>
+    <div style="font-size:12px;color:var(--gr);line-height:1.6">セミナーを経由せず、無料体験レッスン（30分）からお申し込みいただけます。</div>
+  </div>
+</div>
+</div>
+
+<!-- FAQ B -->
+<div class="sec">
+<div class="inner">
+  <span class="tag">FAQ</span>
+  <h2 class="ttl" style="margin-bottom:20px">セミナーについてよくある質問</h2>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>¥1,000と¥5,000の違いは何ですか？</div>
+    <div class="faq-a">¥1,000はアプリ設定·チェックリスト中心の入門編（1時間）。¥5,000はビジネスマナー·生活知識を網羅した完全準備編（2時間30分）で、Q&A·各種教材·実際のレッスン1コマが付きます。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>両方参加する必要がありますか？</div>
+    <div class="faq-a">必須ではありません。¥1,000参加者には¥5,000の優待価格があるため、順番に参加される方が多いです。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><span>Q</span>レッスンのコースに進まなくても参加できますか？</div>
+    <div class="faq-a">もちろんです。セミナーだけでも出張準備として十分な価値があります。</div>
+  </div>
+</div>
+</div>
+
+<section class="cta">
+  <h2>まずは¥1,000から<br>試してみませんか？</h2>
+  <p>1時間で出張準備の基礎が整います。</p>
+  <a href="#" class="cta-btn">¥1,000セミナーに申し込む →</a>
+  <p class="cta-note">¥5,000完全準備セミナーはこちら →</p>
+</section>
+<footer><div class="f-logo">NANA<span>アカデミー</span></div><p class="f-copy">© 2026 NANAアカデミー All Rights Reserved.</p></footer>
+</div>
+
+<script>
+function showPg(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
